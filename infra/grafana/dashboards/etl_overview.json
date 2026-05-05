@@ -1,0 +1,101 @@
+{
+  "__inputs": [
+    {
+      "name": "DS_PROMETHEUS",
+      "label": "Prometheus",
+      "description": "",
+      "type": "datasource",
+      "pluginId": "prometheus",
+      "pluginName": "Prometheus"
+    }
+  ],
+  "schemaVersion": 36,
+  "title": "ETL Pipeline Overview",
+  "uid": "etl-overview",
+  "version": 1,
+  "panels": [
+    {
+      "id": 1,
+      "title": "Eventos Ingeridos (rate/min)",
+      "type": "stat",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(ingest_events_total[1m]))",
+          "legendFormat": "ingest"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Eventos Válidos (rate/min)",
+      "type": "stat",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(transform_valid_total[1m]))",
+          "legendFormat": "valid"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Eventos Inválidos / DLQ (rate/min)",
+      "type": "stat",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "fixedColor": "red", "mode": "fixed" }
+        }
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(transform_invalid_total[1m]))",
+          "legendFormat": "dlq"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Eventos Carregados no PostgreSQL (rate/min)",
+      "type": "stat",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(load_events_total[1m]))",
+          "legendFormat": "loaded"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Ingestão por Ticker",
+      "type": "timeseries",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "rate(ingest_events_total[1m])",
+          "legendFormat": "{{ticker}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Carga por Ticker",
+      "type": "timeseries",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "rate(load_events_total[1m])",
+          "legendFormat": "{{ticker}}"
+        }
+      ]
+    }
+  ]
+}
